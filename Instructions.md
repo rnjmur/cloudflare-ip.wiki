@@ -36,11 +36,11 @@ The [whatismyip] section is for anyone using whatismyip.com for doing IP checks.
 The zone sections [zone_1], [zone_2], ... [zone_10] stores the configuration settings for the zones you want to update.  
 The settings needed are:  
 zone_id - The Cloudflare zone's ID number  
-record_id - The zone's A record ID number  
-bearer_token - bearer_token is your API_Token which must be created from your CloudFlare Account. Your API token bust have edit permissions for the zone you want to udpate. Instructions on acquiring a Cloudflare token for your account can be found at: [Cloudflare API Tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) or on the [Prerequisites](https://github.com/rnjmur/CF-Dynamic-IP-Updater/wiki/Prerequisites) page.  
-<New in V1.0> - a "custom_id" setting can be specified to modify the IPs contained in any DNS records that are not A records.  
+record_id - The zone's A record ID number(s) for multiple records they should be comma seperated with no spaces - only specify A record IDs in this field!  
+bearer_token - bearer_token is your API_Token which must be created from your CloudFlare Account. Your API token bust have edit permissions for the zone you want to udpate. Instructions on acquiring a Cloudflare token for your account can be found at: [Cloudflare API Tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) or on the [Instructions](https://github.com/rnjmur/cloudflare-ip/wiki/Prerequisites) page.  
+(optional) custom_id - modify the IPs contained in any DNS records that are not A records.  
 
-You should only have a [zone_X] section if it is being used. You can a maximum of 10 zones specified and the zone sections must be named [zone_X] where X = 1 through 10
+You should only have a [zone_X] section if it is being used. You can have a maximum of 10 different zones specified and the zone sections must be named [zone_X] where X = 1 through 10
 
 You can run the query switch (-q) from the main program to get the needed zone and record ids.
 
@@ -53,7 +53,6 @@ Possible switches:
 `-q` or `--query`: Display Cloudflare zone ids for use in config file  
 `-s` or `--service`: Use this if you are running this as a service  
 `-c:` or `--config:`: This will use an alternate configuration file. If omitted the default config file cfauth.ini will be used. Usage example: -c:myconfig.ini  
-The query tool will print your zone info to the screen. It also outputs the zone_id and record_id lines so you can copy and paste them into your cfauth.ini file at the end of the output. In order for the query to work you must have a bearer_token configured in [zone_1] of the cfauth.ini file.
-<New in V1.0> - the query tool will query zones for any additional configured bearer_tokens in the configuration file.
+The query tool will print your zone info to the screen.  At the end of the query it also outputs the `zone_id` and `record_id` lines so you can copy and paste them into your cfauth.ini file. If you have any additional DNS records that have IPs that need to be updated you need to find the record ID associated with the record to update in the query output and add that record ID into the `custom_id` section for that zone in `cfauth.ini`.  In order for the query to work you must have a bearer_token configured in the `[zone_X]` section of the cfauth.ini file.  You must have `[zone_X]` configurations for each separate bearer_token for the query to work properly for multiple tokens.
 
-The service switch will run the tool in an infinite threaded loop. The IP check will be done every (time_wait) seconds as configured in the cfauth.ini file. If the time_wait is not configured the default of 300 seconds (5 minutes) is used. If you are running the tool as a service it is recommended to get a whatismyip API token to prevent your queries from being rate limited or blocked.
+The service switch will run the tool in an infinite loop. The IP check will be done every `time_wait` seconds as configured in the `cfauth.ini` file. If the `time_wait` is not configured the default of 300 seconds (5 minutes) is used. If you are running the tool as a service it is recommended to get a whatismyip API token to prevent your queries from being rate limited or blocked or set the `time_wait` to no more than 1800 seconds (30 minutes).
