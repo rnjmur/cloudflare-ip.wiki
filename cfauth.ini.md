@@ -13,7 +13,7 @@ The settings needed are:
 zone_id - The Cloudflare zone's ID number  
 record_id - The zone's A record ID number  
 bearer_token - bearer_token is your API_Token which must be created from your CloudFlare Account.  Your API token bust have edit permissions for the zone you want to udpate.  Instructions on acquiring a Cloudflare token for your account can be found on the [Instructions](https://github.com/rnjmur/CF-Dynamic-IP-Updater/wiki/Instructions) page.  
-<**New in V1.0**> - a "custom_id" setting can be specified to modify the IPs contained in any DNS records that are not A records.
+(optional) custom_id - Record ID for DNS records to modify IPs for that are not A records.
 
 You should only have a [zone_X] section if it is being used.  You can a maximum of 10 zones specified and the zone sections must be named [zone_X] where X = 1 through 10
 
